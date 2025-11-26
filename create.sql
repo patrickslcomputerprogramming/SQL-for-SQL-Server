@@ -29,16 +29,6 @@ CREATE TABLE Cours (
 
 --Create table Semestre (Semester)
 --Créer table Semestre 
-/* 
-CREATE TABLE Semestre (
-    ID_Semestre AS (Saison + CONVERT(VARCHAR(19), Date_Debut, 112)) PERSISTED PRIMARY KEY,
-    Saison VARCHAR(15) NOT NULL CONSTRAINT CHECK_Saison_Semestre CHECK (Saison IN ('Hiver', 'Eté', 'Automne')),
-    Annee AS (YEAR(Date_Debut)),
-    Date_Debut DATE NOT NULL UNIQUE,
-    Date_Fin DATE NOT NULL UNIQUE
-);
-*/
-
 CREATE TABLE Semestre (
     ID_Semestre  AS (CONCAT(Saison, YEAR(Date_Debut))) PERSISTED PRIMARY KEY,
     Saison VARCHAR(15) NOT NULL CONSTRAINT CHECK_Saison_Semestre CHECK (Saison IN ('Hiver', 'Eté', 'Automne')),
